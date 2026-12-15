@@ -66,31 +66,29 @@ $get_meta = function( $key ) use ( $editing ) {
 			<?php endforeach; ?>
 		</div>
 
-		<div class="pool-profile-delete-modal" id="pool_profile_delete_modal" aria-hidden="true">
-			<div class="pool-profile-delete-modal-card">
-				<button type="button" class="pool-profile-delete-modal-close" id="pool_profile_delete_modal_close" aria-label="<?php esc_attr_e( 'Close', 'shopchop' ); ?>">&times;</button>
+		<dialog class="pool-profile-delete-modal" id="pool_profile_delete_modal" closedby="any" aria-labelledby="pool_profile_delete_modal_title">
+			<button type="button" class="pool-profile-delete-modal-close" id="pool_profile_delete_modal_close" aria-label="<?php esc_attr_e( 'Close', 'shopchop' ); ?>">&times;</button>
 
-				<span class="pool-profile-delete-modal-icon">
-					<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 256 256" aria-hidden="true"><path d="M128,24A104,104,0,1,0,232,128,104.12,104.12,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm-8-80V80a8,8,0,0,1,16,0v56a8,8,0,0,1-16,0Zm20,36a12,12,0,1,1-12-12A12,12,0,0,1,140,172Z"></path></svg>
-				</span>
+			<span class="pool-profile-delete-modal-icon">
+				<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 256 256" aria-hidden="true"><path d="M128,24A104,104,0,1,0,232,128,104.12,104.12,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm-8-80V80a8,8,0,0,1,16,0v56a8,8,0,0,1-16,0Zm20,36a12,12,0,1,1-12-12A12,12,0,0,1,140,172Z"></path></svg>
+			</span>
 
-				<h3><?php esc_html_e( 'Delete this pool profile?', 'shopchop' ); ?></h3>
-				<p>
-					<?php
-					printf(
-						/* translators: %s: pool profile name, wrapped in <strong> at render time */
-						esc_html__( 'This will permanently delete %s and all of its data. This action cannot be undone.', 'shopchop' ),
-						'<strong id="pool_profile_delete_modal_name"></strong>'
-					);
-					?>
-				</p>
+			<h1 id="pool_profile_delete_modal_title"><?php esc_html_e( 'Delete this pool profile?', 'shopchop' ); ?></h1>
+			<p>
+				<?php
+				printf(
+					/* translators: %s: pool profile name, wrapped in <strong> at render time */
+					esc_html__( 'This will permanently delete %s and all of its data. This action cannot be undone.', 'shopchop' ),
+					'<strong id="pool_profile_delete_modal_name"></strong>'
+				);
+				?>
+			</p>
 
-				<div class="pool-profile-delete-modal-actions">
-					<button type="button" class="pool-profile-delete-modal-cancel" id="pool_profile_delete_modal_cancel"><?php esc_html_e( 'Cancel', 'shopchop' ); ?></button>
-					<a href="#" class="pool-profile-delete-modal-confirm" id="pool_profile_delete_modal_confirm"><?php esc_html_e( 'Delete pool profile', 'shopchop' ); ?></a>
-				</div>
+			<div class="pool-profile-delete-modal-actions">
+				<button type="button" class="pool-profile-delete-modal-cancel" id="pool_profile_delete_modal_cancel" autofocus><?php esc_html_e( 'Cancel', 'shopchop' ); ?></button>
+				<a href="#" class="pool-profile-delete-modal-confirm" id="pool_profile_delete_modal_confirm"><?php esc_html_e( 'Delete pool profile', 'shopchop' ); ?></a>
 			</div>
-		</div>
+		</dialog>
 	<?php else : ?>
 		<div class="woocommerce-info pool-profile-empty" role="status">
 			<span class="wc-info-icon"></span>
@@ -143,10 +141,10 @@ $get_meta = function( $key ) use ( $editing ) {
 						<?php endif; ?>
 					</div>
 
-					<div class="pool-photo-modal" id="pool_photo_modal" aria-hidden="true">
+					<dialog class="pool-photo-modal" id="pool_photo_modal" closedby="any" aria-label="<?php esc_attr_e( 'Pool photo preview', 'shopchop' ); ?>">
 						<button type="button" class="pool-photo-modal-close" id="pool_photo_modal_close" aria-label="<?php esc_attr_e( 'Close preview', 'shopchop' ); ?>">&times;</button>
-						<img src="" alt="" id="pool_photo_modal_img" />
-					</div>
+						<img alt="" id="pool_photo_modal_img" />
+					</dialog>
 				</div>
 			</fieldset>
 

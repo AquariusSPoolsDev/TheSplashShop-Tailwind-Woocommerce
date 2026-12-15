@@ -84,6 +84,23 @@
 			}
 			return config;
 		},
+
+		// Click-outside close for <dialog closedby="any"> where closedby is unsupported (Safari).
+		// Checks the pointer position, since the dialog is also the target for clicks on its own padding.
+		lightDismissFallback(dialog) {
+			if ('closedBy' in HTMLDialogElement.prototype) return;
+			const outside = (e) => {
+				const r = dialog.getBoundingClientRect();
+				return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+			};
+			let pressedOutside = false;
+			dialog.addEventListener('pointerdown', (e) => {
+				pressedOutside = outside(e);
+			});
+			dialog.addEventListener('pointerup', (e) => {
+				if (pressedOutside && outside(e)) dialog.close();
+			});
+		},
 	};
 
 	/* =========================================================================
@@ -1121,32 +1138,19 @@
     ========================================================================= */
 	ShopChop.PoolPhotoModal = {
 		init() {
-			const $modal = $('#pool_photo_modal');
-			const $modalImg = $('#pool_photo_modal_img');
+			const modal = document.getElementById('pool_photo_modal');
+			const modalImg = document.getElementById('pool_photo_modal_img');
 
-			if (!$modal.length) return;
-
-			const open = (src) => {
-				$modalImg.attr('src', src);
-				$modal.addClass('is-open').attr('aria-hidden', 'false');
-			};
-
-			const close = () => {
-				$modal.removeClass('is-open').attr('aria-hidden', 'true');
-				$modalImg.attr('src', '');
-			};
+			if (!modal) return;
 
 			$(document).on('click', '#pool_photo_preview img', function () {
-				open($(this).data('full') || $(this).attr('src'));
+				modalImg.src = $(this).data('full') || this.src;
+				modal.showModal();
 			});
 
-			$('#pool_photo_modal_close').on('click', close);
-			$modal.on('click', (e) => {
-				if (e.target === $modal[0]) close();
-			});
-			$(document).on('keydown', (e) => {
-				if (e.key === 'Escape') close();
-			});
+			$('#pool_photo_modal_close').on('click', () => modal.close());
+			modal.addEventListener('close', () => modalImg.removeAttribute('src'));
+			Utils.lightDismissFallback(modal);
 		},
 	};
 
@@ -1168,34 +1172,21 @@
 
 	ShopChop.PoolProfileDeleteModal = {
 		init() {
-			const $modal = $('#pool_profile_delete_modal');
+			const modal = document.getElementById('pool_profile_delete_modal');
 			const $name = $('#pool_profile_delete_modal_name');
 			const $confirm = $('#pool_profile_delete_modal_confirm');
 
-			if (!$modal.length) return;
-
-			const open = ($trigger) => {
-				$name.text($trigger.data('profile-name'));
-				$confirm.attr('href', $trigger.attr('href'));
-				$modal.addClass('is-open').attr('aria-hidden', 'false');
-			};
-
-			const close = () => {
-				$modal.removeClass('is-open').attr('aria-hidden', 'true');
-			};
+			if (!modal) return;
 
 			$(document).on('click', '.pool-profile-delete', function (e) {
 				e.preventDefault();
-				open($(this));
+				$name.text($(this).data('profile-name'));
+				$confirm.attr('href', $(this).attr('href'));
+				modal.showModal();
 			});
 
-			$('#pool_profile_delete_modal_close, #pool_profile_delete_modal_cancel').on('click', close);
-			$modal.on('click', (e) => {
-				if (e.target === $modal[0]) close();
-			});
-			$(document).on('keydown', (e) => {
-				if (e.key === 'Escape') close();
-			});
+			$('#pool_profile_delete_modal_close, #pool_profile_delete_modal_cancel').on('click', () => modal.close());
+			Utils.lightDismissFallback(modal);
 		},
 	};
 

@@ -80,7 +80,7 @@
 			@apply p-4 lg:p-6 border bg-white border-neutral-300 rounded-xl;
 		}
 
-		h1 {
+		h1:not(dialog *) {
 			@apply font-bold text-3xl md:text-4xl lg:text-5xl mb-4 md:mb-6;
 		}
 
@@ -823,31 +823,38 @@
 	}
 }
 
-.pool-photo-modal {
-	@apply fixed inset-0 z-50 hidden items-center justify-center bg-foreground/90 p-6;
+/* Native modal <dialog>s: showModal() gives the top layer, focus containment and Esc. */
+.pool-photo-modal,
+.pool-profile-delete-modal {
+	overscroll-behavior: contain;
 
-	&.is-open {
-		@apply flex;
+	&::backdrop {
+		overflow: hidden;
+		overscroll-behavior: contain;
+	}
+}
+
+.pool-photo-modal {
+	@apply m-auto max-w-none max-h-none p-0 border-0 bg-transparent overflow-visible;
+
+	&::backdrop {
+		@apply bg-foreground/90;
 	}
 
 	img {
-		@apply max-w-full max-h-full rounded-lg object-contain;
+		@apply max-w-[calc(100vw-3rem)] max-h-[calc(100dvh-3rem)] rounded-lg object-contain;
 	}
 
 	.pool-photo-modal-close {
-		@apply absolute top-4 right-4 md:top-6 md:right-6 w-10 h-10 rounded-full bg-white/10 text-background text-2xl leading-none flex items-center justify-center border-0 cursor-pointer transition hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-background focus-visible:outline-offset-2;
+		@apply fixed top-4 right-4 md:top-6 md:right-6 w-10 h-10 rounded-full bg-white/10 text-background text-2xl leading-none flex items-center justify-center border-0 cursor-pointer transition hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-background focus-visible:outline-offset-2;
 	}
 }
 
 .pool-profile-delete-modal {
-	@apply fixed inset-0 z-50 hidden items-center justify-center bg-foreground/50 p-4;
+	@apply m-auto w-[calc(100%-2rem)] max-w-md bg-white text-foreground border border-neutral-300 rounded-xl shadow-xl p-6 lg:p-8;
 
-	&.is-open {
-		@apply flex;
-	}
-
-	.pool-profile-delete-modal-card {
-		@apply relative w-full max-w-md bg-white border border-neutral-300 rounded-xl shadow-xl p-6 lg:p-8;
+	&::backdrop {
+		@apply bg-foreground/50;
 	}
 
 	.pool-profile-delete-modal-close {
@@ -858,7 +865,7 @@
 		@apply flex items-center justify-center w-12 h-12 rounded-lg bg-error-100 text-error-700 mb-4;
 	}
 
-	h3 {
+	h1 {
 		@apply text-xl font-bold mb-3 m-0;
 	}
 
