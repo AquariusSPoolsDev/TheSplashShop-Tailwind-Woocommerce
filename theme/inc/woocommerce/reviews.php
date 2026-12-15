@@ -74,3 +74,14 @@ add_action( 'woocommerce_review_after_comment_text', 'shopchop_hooked_review_dat
 function shopchop_hooked_review_date( $comment ) { ?>
 	<time class="shopchop-review-date"><?php echo esc_html( get_comment_date( wc_date_format() ) ); ?></time>
 <?php }
+
+
+/**
+ * Show newest product reviews first. Blog comments keep the order set in
+ * Settings > Discussion.
+ */
+add_filter( 'woocommerce_product_review_list_args', 'shopchop_newest_reviews_first' );
+function shopchop_newest_reviews_first( $args ) {
+	$args['reverse_top_level'] = true;
+	return $args;
+}
