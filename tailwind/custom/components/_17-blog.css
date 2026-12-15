@@ -268,7 +268,7 @@
             @apply mb-8 border border-neutral-300 rounded-xl p-4 lg:p-6 bg-white;
 
             .comment-reply-title {
-                @apply flex items-center justify-between text-xl md:text-2xl font-bold text-secondary-900 mb-8;
+                @apply flex items-center justify-between text-xl md:text-2xl font-bold text-secondary-900 mb-4;
 
                 small a {
                     @apply text-sm font-normal text-primary hover:underline;
@@ -331,11 +331,11 @@
                     &.comment-notes,
                     &.comment-form-comment,
                     &.form-submit {
-                        @apply col-span-2;
+                        @apply col-span-full;
                     }
 
                     &.form-submit {
-                        @apply flex order-5;
+                        @apply flex order-5 md:items-start;
 
                         input#submit {
                             @apply px-8;

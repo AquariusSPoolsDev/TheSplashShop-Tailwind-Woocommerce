@@ -37,13 +37,21 @@ add_filter( 'wp_sitemaps_add_provider', 'shopchop_remove_users_sitemap', 10, 2 )
 
 
 /**
- * Reduce the comment textarea height to 5 rows.
+ * Simplify the comment form: 5-row textarea, "Leave a comment" heading, and a
+ * short logged-in line that links to My Account instead of wp-admin.
  *
  * @param array $defaults Default comment-form arguments.
  * @return array Modified arguments.
  */
 function shopchop_comment_form_defaults( $defaults ) {
 	$defaults['comment_field'] = preg_replace( '/rows="\d+"/', 'rows="5"', $defaults['comment_field'] );
+	$defaults['title_reply']   = __( 'Leave a comment', 'shopchop' );
+	$defaults['logged_in_as']  = '<p class="logged-in-as">' . sprintf(
+		/* translators: 1: User name, 2: Account details URL. */
+		__( 'Commenting as %1$s. <a href="%2$s">Edit profile</a>', 'shopchop' ),
+		esc_html( wp_get_current_user()->display_name ),
+		esc_url( wc_get_account_endpoint_url( 'edit-account' ) )
+	) . '</p>';
 	return $defaults;
 }
 add_filter( 'comment_form_defaults', 'shopchop_comment_form_defaults' );
