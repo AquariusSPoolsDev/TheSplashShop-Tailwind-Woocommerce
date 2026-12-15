@@ -23,6 +23,20 @@ add_action( 'wp_head', 'shopchop_pingback_header' );
 
 
 /**
+ * Drop the users sitemap: it lists author slugs (often the login names) and has no SEO value for a shop.
+ *
+ * @param WP_Sitemaps_Provider $provider Sitemap provider.
+ * @param string               $name     Provider name.
+ * @return WP_Sitemaps_Provider|false
+ */
+function shopchop_remove_users_sitemap( $provider, $name ) {
+	return 'users' === $name ? false : $provider;
+}
+add_filter( 'wp_sitemaps_add_provider', 'shopchop_remove_users_sitemap', 10, 2 );
+
+
+
+/**
  * Reduce the comment textarea height to 5 rows.
  *
  * @param array $defaults Default comment-form arguments.
