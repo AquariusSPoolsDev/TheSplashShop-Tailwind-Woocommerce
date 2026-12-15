@@ -11,6 +11,28 @@
    ============================================================================= */
 
 /**
+ * Product gallery: load the first image at high priority (it is the page's LCP image)
+ * and the other slides, hidden until swiped, at low priority.
+ *
+ * @param array  $params     Attributes for wp_get_attachment_image().
+ * @param int    $attachment Attachment ID.
+ * @param string $size       Image size.
+ * @param bool   $main_image Whether this is a main gallery image.
+ * @return array
+ */
+function shopchop_gallery_image_priority( $params, $attachment, $size, $main_image ) {
+	static $first = true;
+
+	if ( $main_image && is_product() ) {
+		$params['fetchpriority'] = $first ? 'high' : 'low';
+		$first                   = false;
+	}
+
+	return $params;
+}
+add_filter( 'woocommerce_gallery_image_html_attachment_image_params', 'shopchop_gallery_image_priority', 10, 4 );
+
+/**
  * Override WooCommerce's price HTML to include discount percentages.
  *
  * Regular price  → <span class="price-normal">
