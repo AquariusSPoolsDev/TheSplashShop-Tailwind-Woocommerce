@@ -1,63 +1,51 @@
-The Splash Shop V2.0 Tailwind WooCommerce Theme
-========
+# The Splash Shop V2.0 — WooCommerce Theme
 
-The Splash Shop V2.0 WooCommerce theme using Tailwind and Underscores.
+WordPress theme for **The Splash Shop**, a Malaysian online store for pool supplies. Built on the [_tw](https://underscoretw.com/) starter (Underscores + Tailwind CSS v4). Theme slug and code prefix: `shopchop`.
 
-## Quickstart
+## Requirements
 
-### Installation
+- WordPress 6.8+
+- PHP 8.0+
+- WooCommerce
+- [The Splash Shop Settings](https://github.com/AquariusSPoolsDev/SplashShop-WC-Theme-Settings) plugin: provides the Elementor widgets this theme styles
+- Elementor (free) and YITH WooCommerce Wishlist, used by the plugin and the theme's wishlist templates
 
-1. Move this folder to `wp-content/themes` in your local development environment
-2. Run `npm install && npm run dev` in this folder
-3. Activate this theme in your local WordPress installation
+## What the theme adds
 
-Using WordPress Multisite? Don’t forget that your theme must first be enabled via the Network Admin in order to be available for activation on a network site.
+- Product cards with discount %, variation pill swatches, and custom stock statuses (Pre-order, Coming soon)
+- AJAX product search, mini cart, and recently viewed products
+- Checkout with Malaysian address fields and order numbers in the form `TSS-YYMMDD-NNNNN`
+- My Account dashboard with an order tracker, Buy again, and customer **pool profiles**
+- WhatsApp chat button on product pages and WhatsApp/email links on the thank-you page
+- Styled login page with generic error messages
+- Customised WooCommerce and wishlist templates in `theme/woocommerce/`
 
-### Development
+PHP hooks live in `theme/inc/`, one file per feature.
 
-4. Run `npm run watch`
-5. Add [Tailwind utility classes](https://tailwindcss.com/docs/utility-first) with abandon
+## Development
 
-### Deployment
+```bash
+npm install
+npm run dev      # build CSS + JS once
+npm run watch    # rebuild on change
+npm run lint     # ESLint + Prettier
+```
 
-6. Run `npm run bundle`
-7. Upload the resulting zip file to your site using the “Upload Theme” button on the “Add Themes” administration page
+- CSS source: `tailwind.css` and `tailwind/`, compiled to `theme/style.css` and `theme/style-editor.css`
+- JS source: `javascript/`, compiled to `theme/js/`
 
-Or [deploy with the tool of your choice](https://underscoretw.com/docs/deployment/#h-other-deployment-options)!
+Edit the source files, not the compiled ones.
 
-## Full Documentation
+## Deployment
 
-### Fundamentals
+1. Run `npm run bundle`. This makes `shopchop.zip`, whose top folder is `shopchop/`.
+2. On the site, go to **Appearance → Themes → Add New → Upload Theme** and choose **Replace current with uploaded**. The installed theme folder must also be named `shopchop`, otherwise WordPress adds a second copy.
+3. Clear Elementor's cache: **Elementor → Tools → Regenerate CSS & Data**.
 
-* [Installation](https://underscoretw.com/docs/installation/)  
-  Generate your custom theme, install it in WordPress and run your first Tailwind builds
-* [Development](https://underscoretw.com/docs/development/)  
-  Watch for changes, build for production and learn more about how _tw, WordPress and Tailwind work together
-* [Deployment](https://underscoretw.com/docs/deployment/)  
-  Share your new WordPress theme with the world
-* [Troubleshooting](https://underscoretw.com/docs/troubleshooting/)  
-  Find solutions to potential issues and answers to frequently asked questions
+`npm run bundle` also writes a date-based `SHOPCHOP_VERSION` into the zip's `functions.php`, so browsers fetch the new CSS and JS.
 
-### In Depth
+## Versioning
 
-* [Using Tailwind Typography](https://underscoretw.com/docs/tailwind-typography/)  
-  Customize front-end and back-end typographic styles
-* [JavaScript Bundling with esbuild](https://underscoretw.com/docs/esbuild/)  
-  Install and bundle JavaScript libraries (very quickly)
-* [Adding custom fonts](https://underscoretw.com/docs/custom-fonts/)
-  Host your fonts yourself or use a third party—and then add those fonts to your WordPress theme
-* [Linting and Code Formatting](https://underscoretw.com/docs/linting-code-formatting/)  
-  Catch bugs and stop thinking about formatting
-* [Keeping your theme up-to-date](https://underscoretw.com/docs/updating/)
-  How to update (and whether or not you should)
+Before launch the theme is numbered `2.0.0-beta-N`. Git tags `v2.0.0-beta-1` to `v2.0.0-beta-18` mark the earlier 1.0.0–1.6.1 releases. The launch release will be `2.0.0`.
 
-### Extras
-
-* [On Tailwind and WordPress](https://underscoretw.com/docs/wordpress-tailwind/)  
-  Understand how WordPress and Tailwind work together
-* [Styling HTML from outside the theme](https://underscoretw.com/docs/styling-html-from-outside-the-theme/)
-  Work with WordPress core, plugins and JavaScript libraries
-* [Managing Styles for Custom Blocks](https://underscoretw.com/docs/custom-blocks/)  
-  Learn strategies for using Tailwind in theme-specific custom blocks
-* [Setting Up Browsersync](https://underscoretw.com/docs/browsersync/)  
-  Add live reloads and synchronized cross-device testing to your workflow
+The version is set in `tailwind/custom/file-header.css` and copied into the compiled CSS on build.
